@@ -1,0 +1,61 @@
+* {
+  color: #333;
+  font-size: 1.2rem;
+}
+
+.container {
+  background-color: #f4f4f4;
+  border: 2px solid #000;
+  display: flex;
+  height: 500px;
+  justify-content: space-between;
+  margin: 0 auto;
+  padding: 1em;
+  width: 50%;
+}
+.container .left,
+.container .right {
+  flex: 1; /* split equally */
+  display: flex; /* enable flexbox for centering */
+  justify-content: center; /* horizontal centering */
+  align-items: center; /* vertical centering */
+  border-right: 1px solid black; /* divider between left and right */
+}
+.container .left {
+  background-color: #f4f4f4;
+  height: 100%;
+  width: 69%;
+  position: relative;
+  border-right: 2px solid #2ecc71;
+}
+.container .right {
+  background-color: #f4f4f4;
+  height: 100%;
+  position: relative;
+  width: 29%;
+  padding-left: 1em;
+}
+.container .right .button {
+  background-color: #3498db;
+  color: #333;
+  border: #2ecc71 solid;
+  border-radius: 10px;
+  cursor: pointer;
+  width: 10em;
+  height: 2.5em;
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 0.5em 2em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translate(-50%, -120%);
+}
+.container .right .button:hover {
+  background-color: rgb(33.1380753138, 125.1882845188, 186.8619246862);
+}
+
+/*# sourceMappingURL=styles.css.map */

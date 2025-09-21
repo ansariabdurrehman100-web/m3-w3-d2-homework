@@ -1,0 +1,78 @@
+@import "colors";
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+//Global
+* {
+    color: $text-color;
+    font-size: 1.2rem;
+}
+
+
+.container {
+  background-color: $background-color;
+  border: 2px solid #000; // outer border for the whole container
+  display: flex;
+  height: 500px;
+  justify-content: space-between;
+  margin: 0 auto;
+  padding: 1em;
+  width: 50%;
+
+  .left,
+.right {
+  flex: 1; /* split equally */
+  display: flex; /* enable flexbox for centering */
+  justify-content: center; /* horizontal centering */
+  align-items: center; /* vertical centering */
+  border-right: 1px solid black; /* divider between left and right */
+}
+
+  .left {
+    background-color: $background-color;
+    height: 100%;
+    width: 69%;
+    position: relative;
+
+    // Add a right-side border to split
+    border-right: 2px solid $secondary-color;
+  }
+
+  .right {
+    background-color: $background-color;
+    height: 100%;
+    position: relative;
+    width: 29%;
+
+    // Optional: add padding so text doesn’t touch the border
+    padding-left: 1em;
+
+    .button {
+      background-color: $primary-color;
+      color: $text-color;
+      border:  $secondary-color solid;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 10em;
+      height: 2.5em;
+      font-size: 1rem;
+      font-weight: bold;
+      padding: 0.5em 2em;
+
+      // Center with mixin
+      @include flex-center;
+
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translate(-50%, -120%);
+
+      &:hover {
+        background-color: darken($primary-color, 10%);
+      }
+    }
+  }
+}
